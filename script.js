@@ -71,23 +71,18 @@ filters.forEach((btn) =>
 );
 
 // ---------- Typing effect ----------
-const WORDS = {
-  en: ['web', 'Internet of Things', 'AI research', 'digital content'],
-  id: ['web', 'Internet of Things', 'riset AI', 'konten digital'],
-};
-let lang = 'en';
-const words = () => WORDS[lang];
+const words = ['web', 'Internet of Things', 'AI research', 'digital content'];
 const typedEl = document.getElementById('typed');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (typedEl && !reduceMotion) {
   let w = 0;
-  let i = words()[0].length;
+  let i = words[0].length;
   let deleting = true;
   let pause = 2200;
 
   function tick() {
-    const word = words()[w];
+    const word = words[w];
     i += deleting ? -1 : 1;
     typedEl.textContent = word.slice(0, i);
 
@@ -97,7 +92,7 @@ if (typedEl && !reduceMotion) {
       delay = pause;
     } else if (deleting && i === 0) {
       deleting = false;
-      w = (w + 1) % words().length;
+      w = (w + 1) % words.length;
       delay = 350;
     }
     setTimeout(tick, delay);
@@ -106,45 +101,4 @@ if (typedEl && !reduceMotion) {
 }
 
 // ---------- Footer year ----------
-function setYear() {
-  const y = document.getElementById('year');
-  if (y) y.textContent = new Date().getFullYear();
-}
-setYear();
-
-// ---------- Language toggle (EN / ID) ----------
-const META = {
-  en: {
-    title: document.title,
-    desc: document.querySelector('meta[name="description"]').content,
-  },
-  id: {
-    title: "Lu'luil Maknun (Decul) | Mahasiswa IT · Web, IoT & Konten Digital",
-    desc: "Portofolio Lu'luil Maknun (Decul), mahasiswa Teknologi Informasi Telkom University. Pengembangan web (Laravel, Java/JSP), IoT, riset deep learning, dan konten digital.",
-  },
-};
-const langBtn = document.getElementById('lang-toggle');
-const i18nEls = document.querySelectorAll('[data-id]');
-i18nEls.forEach((el) => (el.dataset.en = el.innerHTML));
-document.querySelectorAll('[data-id-href]').forEach((el) => (el.dataset.enHref = el.getAttribute('href')));
-langBtn.dataset.enAria = langBtn.getAttribute('aria-label');
-
-function setLang(next) {
-  lang = next;
-  const isId = lang === 'id';
-  document.documentElement.lang = lang;
-  i18nEls.forEach((el) => (el.innerHTML = isId ? el.dataset.id : el.dataset.en));
-  document.querySelectorAll('[data-id-href]').forEach((el) =>
-    el.setAttribute('href', isId ? el.dataset.idHref : el.dataset.enHref)
-  );
-  document.title = META[lang].title;
-  document.querySelector('meta[name="description"]').content = META[lang].desc;
-  langBtn.textContent = isId ? 'EN' : 'ID';
-  langBtn.setAttribute('aria-label', isId ? langBtn.dataset.idAria : langBtn.dataset.enAria);
-  setYear();
-  localStorage.setItem('lang', lang);
-}
-
-langBtn.addEventListener('click', () => setLang(lang === 'en' ? 'id' : 'en'));
-const savedLang = localStorage.getItem('lang');
-if (savedLang === 'id' || (!savedLang && (navigator.language || '').toLowerCase().startsWith('id'))) setLang('id');
+document.getElementById('year').textContent = new Date().getFullYear();

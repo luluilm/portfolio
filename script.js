@@ -1,123 +1,104 @@
+document.documentElement.classList.add('js');
 
-// Toggle Dark Mode
-function toggleMode() {
-  // Toggle 'dark' class on the html element for Tailwind
-  document.documentElement.classList.toggle('dark');
-  updaterToggleButtonText();
+// ---------- Theme toggle ----------
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+// ---------- Mobile menu ----------
+const nav = document.getElementById('nav');
+const menuBtn = document.getElementById('menu-btn');
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
 }
 
-function updaterToggleButtonText() {
-  const toggleBtn = document.querySelector('.toggle-mode');
-  const isDark = document.documentElement.classList.contains('dark');
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', (e) => {
+  if (nav.classList.contains('open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') setMenu(false);
+});
 
-  if (isDark) {
-    toggleBtn.innerHTML = '<i class="fas fa-sun md:hidden"></i><span class="hidden md:inline">Light Mode</span>';
-    // Optional: Save preference to localStorage
-    localStorage.setItem('theme', 'dark');
-  } else {
-    toggleBtn.innerHTML = '<i class="fas fa-moon md:hidden"></i><span class="hidden md:inline">Dark Mode</span>';
-    localStorage.setItem('theme', 'light');
-  }
-}
+// ---------- Header shadow + active nav link ----------
+const header = document.getElementById('site-header');
+window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
 
-// Mobile Menu Toggle
-function toggleMobileMenu() {
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (mobileMenu.classList.contains('hidden')) {
-    mobileMenu.classList.remove('hidden');
-    // Optional: Add animation class if needed, but transition logic works via hidden removal if css set up right.
-    // For simple fade/slide, usually we toggle class like 'translate-x-full' etc.
-    // Here we just toggle hidden. For better transition, we could use height or opacity.
-  } else {
-    mobileMenu.classList.add('hidden');
-  }
-}
-
-// Check for saved user preference or system preference on load
-window.onload = function () {
-  // Check local storage or system preference
-  if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
-
-  updaterToggleButtonText();
-
-  // Initialize Intersection Observer for scroll animations
-  setupScrollObserver();
-
-  // Close mobile menu when clicking outside
-  document.addEventListener('click', function (event) {
-    const mobileMenu = document.getElementById('mobile-menu');
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-
-    // If menu is open (not hidden)
-    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-      // If click is NOT inside menu AND NOT inside button
-      if (!mobileMenu.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
-        mobileMenu.classList.add('hidden');
+const navLinks = [...nav.querySelectorAll('a')];
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
       }
-    }
-  });
+    });
+  },
+  { rootMargin: '-45% 0px -50% 0px' }
+);
+document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s));
 
-};
-
-function setupScrollObserver() {
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.1
-  };
-
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
+// ---------- Reveal on scroll ----------
+const revealObserver = new IntersectionObserver(
+  (entries, obs) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target); // Only animate once
+        obs.unobserve(entry.target);
       }
     });
-  }, observerOptions);
+  },
+  { threshold: 0.08 }
+);
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-  const sections = document.querySelectorAll('.fade-in-section');
-  sections.forEach(section => {
-    observer.observe(section);
-  });
-
-  setupFooterObserver();
-}
-
-function setupFooterObserver() {
-  const header = document.getElementById('main-header');
-  const footer = document.querySelector('footer');
-
-  if (!header || !footer) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      // If footer is appearing in viewport, hide header
-      if (entry.isIntersecting) {
-        header.classList.add('-translate-y-full');
-      } else {
-        // If footer leaves viewport (scrolling up), show header
-        header.classList.remove('-translate-y-full');
-      }
+// ---------- Project filters ----------
+const filters = document.querySelectorAll('.filter');
+const cards = document.querySelectorAll('.project-grid .card');
+filters.forEach((btn) =>
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    filters.forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+      b.setAttribute('aria-selected', String(b === btn));
     });
-  }, {
-    root: null,
-    threshold: 0.1 // Trigger when small part of footer is visible
-  });
+    cards.forEach((c) => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
+  })
+);
 
-  observer.observe(footer);
+// ---------- Typing effect ----------
+const words = ['web', 'Internet of Things', 'AI research', 'digital content'];
+const typedEl = document.getElementById('typed');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (typedEl && !reduceMotion) {
+  let w = 0;
+  let i = words[0].length;
+  let deleting = true;
+  let pause = 2200;
+
+  function tick() {
+    const word = words[w];
+    i += deleting ? -1 : 1;
+    typedEl.textContent = word.slice(0, i);
+
+    let delay = deleting ? 45 : 85;
+    if (!deleting && i === word.length) {
+      deleting = true;
+      delay = pause;
+    } else if (deleting && i === 0) {
+      deleting = false;
+      w = (w + 1) % words.length;
+      delay = 350;
+    }
+    setTimeout(tick, delay);
+  }
+  setTimeout(tick, pause);
 }
 
-/* ===========================
-   Typed.js Initialization
-   =========================== */
-var typed = new Typed('#typed-output', {
-  strings: ['Information Technology Student', 'Content Creator', 'Front-End Developer', 'Social Media Specialist'],
-  typeSpeed: 50,
-  backSpeed: 30,
-  backDelay: 2000,
-  loop: true
-});
+// ---------- Footer year ----------
+document.getElementById('year').textContent = new Date().getFullYear();

@@ -1,398 +1,448 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Decul | IT Student</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="icon" type="image/png" href="img/logo-decul.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Typed.js -->
-  <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
+  <title>Lu'luil Maknun (Decul) | IT Student · Web, IoT & Digital Content</title>
+  <meta name="description"
+    content="Portfolio of Lu'luil Maknun (Decul), Information Technology student at Telkom University. Web development (Laravel, Java/JSP), IoT, deep learning research, and digital content." />
+  <meta name="author" content="Lu'luil Maknun" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="canonical" href="https://luluilm.github.io/portfolio/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lu'luil Maknun (Decul) | IT Student Portfolio" />
+  <meta property="og:description"
+    content="Web development, IoT, and deep learning projects by an Information Technology student at Telkom University." />
+  <meta property="og:url" content="https://luluilm.github.io/portfolio/" />
+  <meta property="og:image" content="https://luluilm.github.io/portfolio/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Apply saved / system theme before paint to avoid a flash -->
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Poppins', 'sans-serif'],
-          },
-          colors: {
-            primary: {
-              light: '#5a99e0',
-              DEFAULT: '#5a99e0',
-              dark: '#a0c4ff',
-            },
-            secondary: '#6b8e23',
-            bg: {
-              light: '#ffffff',
-              dark: '#1c1c1e',
-            },
-            text: {
-              light: '#000000',
-              dark: '#f1f1f1',
-            }
-          },
-          animation: {
-            'blob': 'blob 7s infinite',
-          },
-          keyframes: {
-            blob: {
-              '0%': { transform: 'translate(0px, 0px) scale(1)' },
-              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-              '100%': { transform: 'translate(0px, 0px) scale(1)' },
-            }
-          }
-        }
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
       }
-    }
+    })();
   </script>
-  <style type="text/tailwindcss">
-    @layer utilities {
-      .fade-in-section {
-        @apply opacity-0 translate-y-10 transition-all duration-700 ease-out;
-      }
-      .fade-in-section.is-visible {
-        @apply opacity-100 translate-y-0;
-      }
-      .animation-delay-2000 {
-        animation-delay: 2s;
-      }
-      .animation-delay-4000 {
-        animation-delay: 4s;
-      }
-      
-      /* Custom Scrollbar */
-      html {
-        scroll-padding-top: 6rem; /* Adjust based on header height */
-      }
-      ::-webkit-scrollbar {
-        width: 10px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #a0c4ff;
-        border-radius: 5px;
-      }
-      .dark ::-webkit-scrollbar-thumb {
-        background: #5a99e0;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #5a99e0;
-      }
-    }
-  </style>
 </head>
 
-<body
-  class="bg-bg-light text-text-light dark:bg-bg-dark dark:text-text-dark transition-colors duration-300 antialiased font-medium dark:font-light leading-relaxed relative overflow-x-hidden selection:bg-primary selection:text-white">
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Animated Background Blobs -->
-  <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-    <div
-      class="absolute top-0 left-1/4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob dark:opacity-20 dark:bg-purple-900">
-    </div>
-    <div
-      class="absolute top-0 right-1/4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000 dark:opacity-20 dark:bg-yellow-900">
-    </div>
-    <div
-      class="absolute -bottom-8 left-1/3 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000 dark:opacity-20 dark:bg-pink-900">
-    </div>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
   </div>
 
-  <header
-    class="fixed top-0 left-0 w-full z-50 bg-white/30 dark:bg-black/30 backdrop-blur-md border-b border-white/20 dark:border-white/10 p-4 md:p-8 flex justify-between items-center shadow-sm dark:shadow-white/5 transition-transform duration-300"
-    id="main-header">
-    <div
-      class="logo text-xl md:text-2xl font-bold text-primary dark:text-primary-dark flex flex-col sm:block items-start sm:items-center min-w-[200px]">
-      <span><strong>Decul</strong> <span class="hidden sm:inline">|</span></span> <span id="typed-output"
-        class="text-sm sm:text-2xl"></span>
-    </div>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Back to top">
+        <img src="assets/logo.png" alt="" width="36" height="36" />
+        <span>Decul</span>
+      </a>
 
-    <!-- Right Side Wrapper (Nav + Toggle + Mobile Menu Button) -->
-    <div class="flex items-center gap-4 md:gap-6">
-      <!-- Desktop Navigation Menu -->
-      <nav class="hidden md:flex gap-6 font-medium text-primary dark:text-primary-dark items-center">
-        <a href="#home" class="hover:text-black dark:hover:text-white transition-colors relative group">
-          Home
-          <span
-            class="absolute left-0 bottom-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#projects" class="hover:text-black dark:hover:text-white transition-colors relative group">
-          Projects
-          <span
-            class="absolute left-0 bottom-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#prototype" class="hover:text-black dark:hover:text-white transition-colors relative group">
-          Prototype
-          <span
-            class="absolute left-0 bottom-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#experience" class="hover:text-black dark:hover:text-white transition-colors relative group">
-          Experience
-          <span
-            class="absolute left-0 bottom-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#about" class="hover:text-black dark:hover:text-white transition-colors relative group">
-          About
-          <span
-            class="absolute left-0 bottom-0 w-0 h-0.5 bg-black dark:bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </nav>
 
-      <button
-        class="toggle-mode cursor-pointer bg-transparent border-2 border-primary dark:border-primary-dark text-primary dark:text-primary-dark px-3 py-2 md:px-4 md:py-2 rounded-lg font-bold transition-all duration-300 hover:bg-primary hover:text-white dark:hover:bg-primary-dark dark:hover:text-black flex items-center justify-center min-w-[44px] min-h-[44px]"
-        onclick="toggleMode()">
-        <i class="fas fa-adjust md:hidden"></i><span class="hidden md:inline">Toggle Mode</span>
-      </button>
-
-      <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-primary dark:text-primary-dark text-2xl focus:outline-none"
-        onclick="toggleMobileMenu()">
-        <i class="fas fa-bars"></i>
-      </button>
-    </div>
-
-    <!-- Mobile Menu Dropdown -->
-    <div id="mobile-menu"
-      class="hidden absolute top-full left-0 w-full bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-white/20 dark:border-white/10 p-4 shadow-lg -z-10 transition-all duration-300">
-      <nav class="flex flex-col gap-4 font-medium text-center">
-        <a href="#home"
-          class="text-primary dark:text-primary-dark hover:text-black dark:hover:text-white transition-colors"
-          onclick="toggleMobileMenu()">Home</a>
-        <a href="#projects"
-          class="text-primary dark:text-primary-dark hover:text-black dark:hover:text-white transition-colors"
-          onclick="toggleMobileMenu()">Projects</a>
-        <a href="#prototype"
-          class="text-primary dark:text-primary-dark hover:text-black dark:hover:text-white transition-colors"
-          onclick="toggleMobileMenu()">Prototype</a>
-        <a href="#experience"
-          class="text-primary dark:text-primary-dark hover:text-black dark:hover:text-white transition-colors"
-          onclick="toggleMobileMenu()">Experience</a>
-        <a href="#about"
-          class="text-primary dark:text-primary-dark hover:text-black dark:hover:text-white transition-colors"
-          onclick="toggleMobileMenu()">About</a>
-      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <i class="fas fa-moon icon-moon" aria-hidden="true"></i>
+          <i class="fas fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="nav">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="pt-40 md:pt-32 p-4 md:p-8 max-w-4xl mx-auto text-justify">
-    <section id="home" class="hero-section mb-12 fade-in-section">
-      <h1 class="text-3xl sm:text-4xl md:text-6xl font-bold mb-4 text-primary dark:text-primary-dark text-left">Hi, I'm
-        Decul 👋
-      </h1>
-      <p class="text-lg mb-8 text-justify">I am an Information Technology student with interests in administration,
-        communication, design, and digital content.
-        I have experience in data entry using Microsoft Office, content planning, and team collaboration,
-        and enjoy working on both creative and technical tasks such as editing photo and video content using CapCut and
-        Canva,
-        designing front-end interfaces and website landing pages using Figma.
-        I am eager to keep learning and applying my skills across different areas to create effective and engaging
-        digital solutions.</p>
-    </section>
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero container">
+      <div class="hero-text reveal">
+        <p class="eyebrow">Hi, I'm Lu'luil Maknun — <span class="muted">call me Decul</span> 👋</p>
+        <h1>IT student building for the
+          <span class="gradient-text" id="typed">web</span><span class="caret" aria-hidden="true"></span>
+        </h1>
+        <p class="lead">
+          IT undergraduate at Telkom University with hands-on experience in web development, Internet of Things,
+          and applied deep learning — plus a background in social media and digital content.
+          I like turning real needs into simple, working products.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary"><i class="fas fa-layer-group"></i> View Projects</a>
+          <a href="assets/cv/Luluil-Maknun-CV-EN.pdf" class="btn btn-ghost" target="_blank" rel="noopener"><i
+              class="fas fa-file-arrow-down"></i> Download CV</a>
+        </div>
+        <ul class="socials" aria-label="Social links">
+          <li><a href="https://github.com/luluilm" target="_blank" rel="noopener" aria-label="GitHub"><i
+                class="fab fa-github"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/luluilm" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+                class="fab fa-linkedin-in"></i></a></li>
+          <li><a href="mailto:helloluluilm@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+          <li><a href="https://wa.me/6282250806060" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                class="fab fa-whatsapp"></i></a></li>
+        </ul>
+      </div>
 
-    <section id="projects" class="mb-12 fade-in-section">
-      <h2
-        class="text-2xl md:text-3xl font-bold mt-12 mb-6 border-b-2 border-primary dark:border-primary-dark pb-2 text-primary dark:text-primary-dark text-left">
-        Projects</h2>
-      <div class="project-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
-        <!-- Project Card -->
-        <div
-          class="project-card bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-xl overflow-hidden shadow-lg dark:shadow-white/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-primary dark:hover:border-primary group w-full">
-          <a href="https://luluilm.github.io/Bank-Kalteng/" target="_blank"
-            class="block h-full flex flex-col no-underline">
-            <img src="img/Screenshot of Bank Kalteng Website Product.jpg"
-              alt="Screenshot of Bank Kalteng Website Product"
-              class="w-full h-48 object-cover block transition-transform duration-500 group-hover:scale-105">
-            <div class="project-content p-6 text-left flex-grow flex flex-col">
-              <h3
-                class="text-2xl font-bold mb-2 text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary-dark transition-colors">
-                Website Produk Bank Kalteng</h3>
-              <p class="text-sm text-text-light dark:text-text-dark text-justify flex-grow">A landing page for banking
-                products, built with HTML, CSS, and JavaScript. This project focused on creating a clean and intuitive
-                user interface to showcase various banking services effectively.</p>
-              <span
-                class="mt-4 text-primary dark:text-primary-dark font-semibold group-hover:translate-x-2 transition-transform inline-block">View
-                Project &rarr;</span>
-            </div>
-          </a>
-        </div>
-        <div
-          class="project-card bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-xl overflow-hidden shadow-lg dark:shadow-white/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-primary dark:hover:border-primary group w-full">
-          <a href="https://youtu.be/5AqrC20WBKc" target="_blank" class="block h-full flex flex-col no-underline">
-            <img src="img/Screenshot of ComPro BSB.jpeg" alt="Screenshot of ComPro BSB"
-              class="w-full h-48 object-cover block transition-transform duration-500 group-hover:scale-105">
-            <div class="project-content p-6 text-left flex-grow flex flex-col">
-              <h3
-                class="text-2xl font-bold mb-2 text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary-dark transition-colors">
-                Video Company Profile Bank Sampah Bersinar</h3>
-              <p class="text-sm text-text-light dark:text-text-dark text-justify flex-grow">A company profile video
-                produced using Canva and CapCut,
-                showcasing my skills in visual storytelling, layout design, and video editing to deliver an engaging and
-                professional corporate presentation.</p>
-              <span
-                class="mt-4 text-primary dark:text-primary-dark font-semibold group-hover:translate-x-2 transition-transform inline-block">View
-                Project &rarr;</span>
-            </div>
-          </a>
-        </div>
-        <div
-          class="project-card bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-xl overflow-hidden shadow-lg dark:shadow-white/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-primary dark:hover:border-primary group w-full">
-          <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDk2MzMxMDAwMzYyOTcz?story_media_id=3819087786016338065&igsh=MWdqM2M5MTlsZnh6OQ=="
-            target="_blank" class="block h-full flex flex-col no-underline">
-            <img src="img/Screenshot of Instagram BSB.jpeg" alt="Screenshot of Instagram BSB"
-              class="w-full h-48 object-cover block transition-transform duration-500 group-hover:scale-105">
-            <div class="project-content p-6 text-left flex-grow flex flex-col">
-              <h3
-                class="text-2xl font-bold mb-2 text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary-dark transition-colors">
-                Story Instagram Bank Sampah Bersinar</h3>
-              <p class="text-sm text-text-light dark:text-text-dark text-justify flex-grow">A story Instagram for Bank
-                Sampah Bersinar produced using Canva and CapCut,
-                showcasing my skills in visual storytelling, layout design, and video editing to deliver an engaging and
-                activity for Bank Sampah Bersinar.</p>
-              <span
-                class="mt-4 text-primary dark:text-primary-dark font-semibold group-hover:translate-x-2 transition-transform inline-block">View
-                Project &rarr;</span>
-            </div>
-          </a>
-        </div>
+      <div class="hero-card reveal">
+        <img src="assets/logo.png" alt="Decul logo" class="hero-logo" width="120" height="120" />
+        <ul class="facts">
+          <li><i class="fas fa-graduation-cap"></i><span><strong>B.Sc. Information Technology</strong><br />Telkom
+              University · 2023 – present</span></li>
+          <li><i class="fas fa-flask"></i><span><strong>Research Assistant</strong><br />CITI Research Group · deep
+              learning</span></li>
+          <li><i class="fas fa-location-dot"></i><span><strong>Bandung, West Java</strong><br />Open to internships
+              &amp; entry-level roles</span></li>
+        </ul>
       </div>
     </section>
 
-    <section id="prototype" class="mb-12 fade-in-section">
-      <h2
-        class="text-2xl md:text-3xl font-bold mt-12 mb-6 border-b-2 border-primary dark:border-primary-dark pb-2 text-primary dark:text-primary-dark text-left">
-        Prototype</h2>
-      <div class="project-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
-        <!-- Project Card -->
-        <div
-          class="project-card bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-xl overflow-hidden shadow-lg dark:shadow-white/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-primary dark:hover:border-primary group w-full">
-          <a href="https://luluilm.github.io/demo-casamia/" target="_blank"
-            class="block h-full flex flex-col no-underline">
-            <img src="img/Screenshot Demo Casamia.jpeg" alt="Screenshot of Demo Casamia"
-              class="w-full h-48 object-cover block transition-transform duration-500 group-hover:scale-105">
-            <div class="project-content p-6 text-left flex-grow flex flex-col">
-              <h3
-                class="text-2xl font-bold mb-2 text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary-dark transition-colors">
-                Demo Casamia</h3>
-              <p class="text-sm text-text-light dark:text-text-dark text-justify flex-grow">A landing page prototype
-                created for demonstration purposes only.</p>
-              <span
-                class="mt-4 text-primary dark:text-primary-dark font-semibold group-hover:translate-x-2 transition-transform inline-block">View
-                Project &rarr;</span>
-            </div>
-          </a>
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section container reveal">
+      <h2 class="section-title"><span>01.</span> About</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm an Information Technology student at <strong>Telkom University</strong>, currently also an exchange
+            student at <strong>Universitas Padjadjaran</strong>. My work sits where software meets real-world use:
+            I've built a product information website for <strong>Bank Kalteng</strong> during my IT internship,
+            led teams building <strong>Laravel</strong> and <strong>Java (JSP/Servlet)</strong> web applications, and
+            put together an <strong>ESP8266</strong>-based water quality monitor that streams data to the cloud.
+          </p>
+          <p>
+            As a research assistant I compared <strong>LSTM, GRU and RNN</strong> models for neck posture
+            classification from flex sensor data. Outside code, I've handled social media content, data entry, and
+            pitching — so I'm comfortable explaining technical things to non-technical people.
+          </p>
         </div>
+        <dl class="stats">
+          <div><dt>4</dt><dd>roles &amp; internships</dd></div>
+          <div><dt>3</dt><dd>live / open-source projects</dd></div>
+          <div><dt>5</dt><dd>Google certificates</dd></div>
+          <div><dt>91%</dt><dd>best model accuracy (LSTM)</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section id="experience" class="mb-12 fade-in-section">
-      <h2
-        class="text-2xl md:text-3xl font-bold mt-12 mb-6 border-b-2 border-primary dark:border-primary-dark pb-2 text-primary dark:text-primary-dark text-left">
-        Experience</h2>
-      <div class="project-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-items-center">
-        <!-- Project Card -->
-        <div
-          class="project-card bg-white/40 dark:bg-black/40 backdrop-blur-md border border-white/20 dark:border-white/10 rounded-xl overflow-hidden shadow-lg dark:shadow-white/5 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:border-primary dark:hover:border-primary group w-full">
-          <a href="https://drive.google.com/file/d/1LZzhTtJVTs_TRNxNRXQCpT-SgmvK9KHM/view?usp=sharing" target="_blank"
-            class="block h-full flex flex-col no-underline">
-            <img src="img/Cyclo.png" alt="Cyclorganizer"
-              class="w-full h-48 object-cover block transition-transform duration-500 group-hover:scale-105">
-            <div class="project-content p-6 text-left flex-grow flex flex-col">
-              <h3
-                class="text-2xl font-bold mb-2 text-text-light dark:text-text-dark group-hover:text-primary dark:group-hover:text-primary-dark transition-colors">
-                Cyclorganizer</h3>
-              <p class="text-sm text-text-light dark:text-text-dark text-justify flex-grow">Finalist of a Business Idea
-                Competition with Cyclo, an end-to-end digital ecosystem for waste management. Served as Team Leader of
-                Cyclorganizer, leading the development of the business idea, value proposition, and pitch deck.</p>
-              <span
-                class="mt-4 text-primary dark:text-primary-dark font-semibold group-hover:translate-x-2 transition-transform inline-block">View
-                Project &rarr;</span>
-            </div>
-          </a>
-        </div>
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="section container reveal">
+      <h2 class="section-title"><span>02.</span> Experience</h2>
+      <ol class="timeline">
+        <li class="tl-item">
+          <div class="tl-head">
+            <h3>Research Assistant</h3>
+            <time>Jun 2026 – Aug 2026</time>
+          </div>
+          <p class="tl-org">CITI Research Group, Telkom University · Bandung</p>
+          <ul>
+            <li>Researched neck posture classification from flex sensor data using deep learning.</li>
+            <li>Implemented and compared LSTM, GRU, and RNN models across three posture classes.</li>
+            <li>Handled preprocessing, normalization, sliding-window sequences, training, and evaluation — LSTM
+              performed best at <strong>91% accuracy / 91% macro F1</strong>.</li>
+          </ul>
+          <div class="tags"><span>Python</span><span>TensorFlow/Keras</span><span>Time-series</span></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head">
+            <h3>Social Media Intern</h3>
+            <time>Jan 2026 – Feb 2026</time>
+          </div>
+          <p class="tl-org">Bank Sampah Bersinar · Bandung</p>
+          <ul>
+            <li>Supported content development, digital communication strategy, and social media management.</li>
+            <li>Contributed to environmental education campaigns on sustainable waste management.</li>
+          </ul>
+          <div class="tags"><span>Canva</span><span>CapCut</span><span>Content Planning</span></div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head">
+            <h3>IT Intern</h3>
+            <time>Jul 2025 – Aug 2025</time>
+          </div>
+          <p class="tl-org">Bank Kalteng · Pangkalan Bun, Central Kalimantan</p>
+          <ul>
+            <li>Built a responsive product information website to improve customer access to products and services.
+            </li>
+            <li>Translated branch office information needs into a structured, mobile-friendly frontend.</li>
+          </ul>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <a class="text-link" href="https://luluilm.github.io/Bank-Kalteng/" target="_blank" rel="noopener">See the
+            website <i class="fas fa-arrow-up-right-from-square"></i></a>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head">
+            <h3>Administrative Assistant</h3>
+            <time>Nov 2023 – Feb 2024</time>
+          </div>
+          <p class="tl-org">Smash.id · Bandung</p>
+          <ul>
+            <li>Collected up-to-date waste price data from waste bank owners.</li>
+            <li>Entered, processed, and categorized waste data in the company's Microsoft Excel system.</li>
+          </ul>
+          <div class="tags"><span>Excel</span><span>Data Entry</span></div>
+        </li>
+      </ol>
+
+      <h3 class="sub-title">Education</h3>
+      <div class="edu-grid">
+        <article class="edu-card">
+          <h4>Telkom University</h4>
+          <p>Bachelor of Information Technology · 2023 – present</p>
+          <p class="muted small">Web Programming, Object-Oriented Programming, Internet of Things, Intelligent Systems
+          </p>
+        </article>
+        <article class="edu-card">
+          <h4>Universitas Padjadjaran</h4>
+          <p>Student Exchange · Faculty of Law · Aug 2026 – present</p>
+          <p class="muted small">Telkom University × Universitas Padjadjaran exchange program</p>
+        </article>
       </div>
     </section>
 
-    <section id="about" class="mb-12 fade-in-section">
-      <h2
-        class="text-2xl md:text-3xl font-bold mt-12 mb-6 border-b-2 border-primary dark:border-primary-dark pb-2 text-primary dark:text-primary-dark text-left">
-        Skills</h2>
-      <ul class="skills-list list-none p-0 flex flex-wrap gap-4 justify-start">
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Data Entry</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Video Editing</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Photo Editing</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Content Creatr</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Content Planner</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Front-End Development</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Web Development</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Microsoft Office</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Design (Basic)</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Problem Solving</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Teamwork</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Leadership</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Public Speaking</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Communication</li>
-        <li
-          class="bg-white/40 dark:bg-black/40 backdrop-blur-sm border border-white/20 dark:border-white/10 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 hover:scale-110 hover:bg-primary dark:hover:bg-primary cursor-default shadow-md text-text-light dark:text-text-dark">
-          Time Management</li>
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section container reveal">
+      <h2 class="section-title"><span>03.</span> Projects</h2>
+
+      <div class="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter" data-filter="web" role="tab" aria-selected="false">Web</button>
+        <button class="filter" data-filter="iot" role="tab" aria-selected="false">IoT</button>
+        <button class="filter" data-filter="product" role="tab" aria-selected="false">Product &amp; Design</button>
+        <button class="filter" data-filter="content" role="tab" aria-selected="false">Content</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="card" data-cat="web">
+          <div class="card-media"><img src="assets/projects/mycourt.webp" alt="MyCourt homepage" loading="lazy"
+              width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">Web Programming · Team of 5 · Frontend Developer</p>
+            <h3>MyCourt</h3>
+            <p>Sports field booking system with three roles — customers, field managers, and admins. I built the
+              registration, login, homepage, field search, scheduling, and booking interfaces.</p>
+            <div class="tags"><span>Laravel</span><span>MySQL</span><span>Blade</span><span>UML/ERD</span></div>
+            <div class="card-links">
+              <a href="https://mycourt.great-site.net" target="_blank" rel="noopener"><i
+                  class="fas fa-globe"></i> Live demo</a>
+              <a href="https://github.com/ivnmhdka/mycourt" target="_blank" rel="noopener"><i
+                  class="fab fa-github"></i> Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="web">
+          <div class="card-media"><img src="assets/projects/rapiin.webp" alt="rapi.in homepage" loading="lazy"
+              width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">Object-Oriented Programming · Team of 5 · Team Leader</p>
+            <h3>rapi.in</h3>
+            <p>Booking app for boarding-house cleaning services with customer and admin roles: automatic cost
+              calculation, QR payment, order history, and status notifications — designed around clean OOP classes.
+            </p>
+            <div class="tags"><span>Java</span><span>JSP/Servlet</span><span>Bootstrap 5</span><span>MySQL</span>
+            </div>
+            <div class="card-links">
+              <a href="https://rapiin.great-site.net" target="_blank" rel="noopener"><i class="fas fa-globe"></i>
+                Live demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="iot">
+          <div class="card-media"><img src="assets/projects/iot-water.webp" alt="ESP8266 water quality prototype"
+              loading="lazy" width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">Internet of Things · Team of 5 · Team Leader</p>
+            <h3>Real-Time Water Quality Monitor</h3>
+            <p>ESP8266 prototype reading TDS and temperature (NTC via ADS1115), showing data on an OLED, sounding a
+              buzzer for unsafe water, and streaming readings to a ThingSpeak dashboard.</p>
+            <div class="tags"><span>ESP8266</span><span>Arduino</span><span>ThingSpeak</span><span>Sensors</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/luluilm/iot-water-quality-monitoring" target="_blank" rel="noopener"><i
+                  class="fab fa-github"></i> Code &amp; docs</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="web">
+          <div class="card-media"><img src="assets/projects/bank-kalteng.webp"
+              alt="Bank Kalteng product website" loading="lazy" width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">IT Internship · Bank Kalteng</p>
+            <h3>Bank Kalteng Product Website</h3>
+            <p>Responsive landing page presenting the bank's products and services, built so customers can find
+              information quickly on any device.</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <div class="card-links">
+              <a href="https://luluilm.github.io/Bank-Kalteng/" target="_blank" rel="noopener"><i
+                  class="fas fa-globe"></i> Live site</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="product">
+          <div class="card-media"><img src="assets/projects/cyclo.webp" alt="Cyclorganizer pitch" loading="lazy"
+              width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">IEFBA 2025 · Team Leader &amp; Idea Initiator · <strong>Finalist</strong></p>
+            <h3>Cyclorganizer (Cyclo)</h3>
+            <p>End-to-end digital waste management ecosystem: smart sorting bin (CycloBin), waste bank digitalization,
+              logistics, and a recycling marketplace — with a mobile app prototype in Figma.</p>
+            <div class="tags"><span>Figma</span><span>Business Plan</span><span>Pitching</span></div>
+            <div class="card-links">
+              <a href="https://drive.google.com/file/d/1LjkKopUnQheYRUQhUweCj24oAvqBckW4/view" target="_blank"
+                rel="noopener"><i class="fas fa-file-powerpoint"></i> Pitch deck</a>
+              <a href="https://drive.google.com/file/d/1LZzhTtJVTs_TRNxNRXQCpT-SgmvK9KHM/view" target="_blank"
+                rel="noopener"><i class="fas fa-award"></i> Certificate</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="product">
+          <div class="card-media"><img src="assets/projects/casamia.webp" alt="Casamia landing page demo"
+              loading="lazy" width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">Personal prototype</p>
+            <h3>Casamia Landing Page</h3>
+            <p>Landing page prototype built as a front-end and UI layout exercise 
+              (demo purposes only).</p>
+            <div class="tags"><span>HTML</span><span>CSS</span><span>UI Design</span></div>
+            <div class="card-links">
+              <a href="https://luluilm.github.io/demo-casamia/" target="_blank" rel="noopener"><i
+                  class="fas fa-globe"></i> Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="content">
+          <div class="card-media"><img src="assets/projects/bsb-video.webp"
+              alt="Bank Sampah Bersinar company profile video" loading="lazy" width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">Social Media Internship · Bank Sampah Bersinar</p>
+            <h3>Company Profile Video</h3>
+            <p>Company profile video for Bank Sampah Bersinar — scripting, visual storytelling, layout, and editing.
+            </p>
+            <div class="tags"><span>CapCut</span><span>Canva</span><span>Video Editing</span></div>
+            <div class="card-links">
+              <a href="https://youtu.be/5AqrC20WBKc" target="_blank" rel="noopener"><i class="fab fa-youtube"></i>
+                Watch</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="content">
+          <div class="card-media"><img src="assets/projects/bsb-story.webp"
+              alt="Bank Sampah Bersinar Instagram stories" loading="lazy" width="1200" height="750" /></div>
+          <div class="card-body">
+            <p class="card-meta">Social Media Internship · Bank Sampah Bersinar</p>
+            <h3>Instagram Story Series</h3>
+            <p>Instagram story highlights covering the organization's activities and waste education campaigns.</p>
+            <div class="tags"><span>Canva</span><span>CapCut</span><span>Content Planning</span></div>
+            <div class="card-links">
+              <a href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MDk2MzMxMDAwMzYyOTcz?story_media_id=3819087786016338065&igsh=MWdqM2M5MTlsZnh6OQ=="
+                target="_blank" rel="noopener"><i class="fab fa-instagram"></i> View stories</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CERTIFICATIONS ============ -->
+    <section id="certifications" class="section container reveal">
+      <h2 class="section-title"><span>04.</span> Certifications</h2>
+      <ul class="cert-list">
+        <li><a href="https://coursera.org/verify/professional-cert/21EC4VBUKFCS" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i>
+            <span><strong>Google IT Automation with Python</strong><small>Coursera · Sep 2026</small></span>
+            <i class="fas fa-arrow-up-right-from-square ext"></i></a></li>
+        <li><a href="https://coursera.org/verify/specialization/0M3KKVFTDLMU" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i>
+            <span><strong>Google Digital Customer Engagement</strong><small>Coursera · Aug 2026</small></span>
+            <i class="fas fa-arrow-up-right-from-square ext"></i></a></li>
+        <li><a href="https://coursera.org/verify/professional-cert/ZJ49FASW8R9M" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i>
+            <span><strong>Google AI</strong><small>Coursera · Aug 2026</small></span>
+            <i class="fas fa-arrow-up-right-from-square ext"></i></a></li>
+        <li><a href="https://coursera.org/verify/professional-cert/5Y6S2G5P0WZD" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i>
+            <span><strong>Google Business Intelligence</strong><small>Coursera · Aug 2026</small></span>
+            <i class="fas fa-arrow-up-right-from-square ext"></i></a></li>
+        <li><a href="https://coursera.org/verify/professional-cert/DDAKJG2QJ05I" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i>
+            <span><strong>Generative AI Leader</strong><small>Google Cloud · Coursera · May 2026</small></span>
+            <i class="fas fa-arrow-up-right-from-square ext"></i></a></li>
       </ul>
     </section>
 
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section container reveal">
+      <h2 class="section-title"><span>05.</span> Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3><i class="fas fa-code"></i> Web Development</h3>
+          <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>Laravel</span><span>PHP</span><span>Java (JSP/Servlet)</span><span>MySQL</span><span>Responsive Design</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fas fa-microchip"></i> IoT &amp; AI</h3>
+          <div class="tags"><span>ESP8266 NodeMCU</span><span>Arduino IDE</span><span>ThingSpeak</span><span>Python</span><span>TensorFlow/Keras</span><span>LSTM · GRU · RNN</span><span>Data Preprocessing</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fas fa-diagram-project"></i> Design &amp; System</h3>
+          <div class="tags"><span>Figma</span><span>UML</span><span>ERD</span><span>Flowchart</span><span>Git &amp; GitHub</span><span>Canva</span><span>CapCut</span></div>
+        </div>
+        <div class="skill-group">
+          <h3><i class="fas fa-users"></i> Soft Skills &amp; Languages</h3>
+          <div class="tags"><span>Leadership</span><span>Teamwork</span><span>Problem Solving</span><span>Public Speaking</span><span>Content Planning</span><span>Microsoft Office</span><span>Indonesian (native)</span><span>English (EPrT 483)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section container reveal">
+      <div class="contact-card">
+        <h2>Let's work together</h2>
+        <p>I'm open to internships and entry-level roles in web development, IoT, or IT support. The fastest way to
+          reach me is email.</p>
+        <div class="hero-cta center">
+          <a href="mailto:helloluluilm@gmail.com" class="btn btn-primary"><i class="fas fa-envelope"></i>
+            helloluluilm@gmail.com</a>
+          <a href="https://www.linkedin.com/in/luluilm" class="btn btn-ghost" target="_blank" rel="noopener"><i
+              class="fab fa-linkedin-in"></i> LinkedIn</a>
+        </div>
+        <p class="small muted">CV: <a href="assets/cv/Luluil-Maknun-CV-EN.pdf" target="_blank"
+            rel="noopener">English</a> · <a href="assets/cv/Luluil-Maknun-CV-ID.pdf" target="_blank"
+            rel="noopener">Bahasa Indonesia</a> · WhatsApp: <a href="https://wa.me/6282250806060" target="_blank"
+            rel="noopener">+62 822-5080-6060</a></p>
+      </div>
+    </section>
   </main>
 
-  <footer
-    class="p-8 mt-12 bg-gray-50 dark:bg-[#151516] border-t border-gray-200 dark:border-white/10 transition-colors duration-300 fade-in-section">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-2xl md:text-3xl font-bold mb-6 text-primary dark:text-primary-dark text-left">Contact</h2>
-      <div class="contact-info flex flex-col gap-3 text-left">
-        <a href="https://wa.me/6282250806060"
-          class="text-primary dark:text-primary-dark no-underline flex items-center transition-all duration-300 hover:text-primary hover:translate-x-2"><i
-            class="fas fa-phone mr-3 text-xl"></i> +62 822-5080-6060</a>
-        <a href="https://mail.google.com/mail/u/0/#inbox?compose=new"
-          class="text-primary dark:text-primary-dark no-underline flex items-center transition-all duration-300 hover:text-primary hover:translate-x-2"><i
-            class="fas fa-envelope mr-3 text-xl"></i> helloluluilm@gmail.com</a>
-        <a href="https://www.linkedin.com/in/luluilm" target="_blank"
-          class="text-primary dark:text-primary-dark no-underline flex items-center transition-all duration-300 hover:text-primary hover:translate-x-2"><i
-            class="fab fa-linkedin mr-3 text-xl"></i> LinkedIn Profile</a>
-      </div>
-      <div
-        class="mt-8 pt-8 border-t border-gray-200 dark:border-white/5 text-center text-sm text-gray-500 dark:text-gray-400">
-        &copy; 2026 Decul. All rights reserved.
-      </div>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Lu'luil Maknun (Decul). Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#home" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
     </div>
   </footer>
 

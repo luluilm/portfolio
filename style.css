@@ -1435,3 +1435,154 @@ h4 {
     margin-left: 0;
   }
 }
+
+/* --- memory match --- */
+.mem-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.mem-grid[data-size='12'] {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mem-card {
+  aspect-ratio: 3 / 4;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 800px;
+  font: inherit;
+}
+
+.mem-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.mem-card.is-flipped .mem-inner,
+.mem-card.is-matched .mem-inner {
+  transform: rotateY(180deg);
+}
+
+.mem-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.mem-front {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  transition: filter 0.2s;
+}
+
+.mem-card:hover .mem-front {
+  filter: brightness(1.1);
+}
+
+.mem-back {
+  transform: rotateY(180deg);
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: clamp(1.3rem, 5vw, 2rem);
+}
+
+.mem-back small {
+  font-size: clamp(0.55rem, 1.8vw, 0.72rem);
+  font-weight: 600;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.2;
+  padding-inline: 2px;
+}
+
+.mem-card.is-matched {
+  cursor: default;
+}
+
+.mem-card.is-matched .mem-back {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.mem-grid.is-solved .mem-card {
+  animation: pop 0.4s ease;
+}
+
+.mem-found {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mem-found li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  animation: pop 0.3s ease;
+}
+
+.mem-found li small {
+  font-size: inherit;
+}
+
+@media (max-width: 760px) {
+  .mem-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .mem-grid {
+    max-width: 460px;
+  }
+
+  .mem-grid[data-size='12'] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mem-side {
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+  }
+
+  .mem-found {
+    justify-content: center;
+  }
+}

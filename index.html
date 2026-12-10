@@ -473,14 +473,16 @@
     <!-- ============ PLAYGROUND ============ -->
     <section id="playground" class="section container reveal">
       <h2 class="section-title"><span>06.</span> Playground</h2>
-      <p class="section-intro muted">Taking a break from reading? Play a quick round — both games are written from
-        scratch in vanilla JavaScript.</p>
+      <p class="section-intro muted">Taking a break from reading? Play a quick round — every game here is written
+        from scratch in vanilla JavaScript.</p>
 
       <div class="game-tabs" role="tablist" aria-label="Choose a game">
         <button class="game-tab is-active" id="tab-ttt" role="tab" aria-selected="true"
           aria-controls="panel-ttt"><i class="fas fa-hashtag" aria-hidden="true"></i> Tic-Tac-Toe</button>
         <button class="game-tab" id="tab-sudoku" role="tab" aria-selected="false" aria-controls="panel-sudoku"><i
             class="fas fa-table-cells" aria-hidden="true"></i> Sudoku</button>
+        <button class="game-tab" id="tab-memory" role="tab" aria-selected="false" aria-controls="panel-memory"><i
+            class="fas fa-clone" aria-hidden="true"></i> Memory Match</button>
       </div>
 
       <!-- Tic-Tac-Toe -->
@@ -539,6 +541,38 @@
               </div>
               <p class="small muted">Click a cell, then a number (or use your keyboard: 1–9, arrows, Backspace).
                 Every puzzle is generated fresh with a unique solution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Memory Match -->
+      <div class="game-panel" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" hidden>
+        <div class="game-card">
+          <div class="game-toolbar">
+            <label class="select-wrap">Size
+              <select id="mem-size">
+                <option value="6">Easy · 12 cards</option>
+                <option value="8" selected>Medium · 16 cards</option>
+                <option value="12">Hard · 24 cards</option>
+              </select>
+            </label>
+            <span class="sdk-timer"><i class="far fa-clock" aria-hidden="true"></i> <span id="mem-timer">00:00</span></span>
+            <button class="btn-sm" id="mem-new" type="button"><i class="fas fa-shuffle"></i> New game</button>
+          </div>
+
+          <div class="mem-wrap">
+            <div class="mem-grid" id="mem-grid" aria-label="Memory cards"></div>
+            <div class="mem-side">
+              <p class="game-status" id="mem-status" aria-live="polite"></p>
+              <dl class="scoreboard">
+                <div class="is-x"><dt>Moves</dt><dd id="mem-moves">0</dd></div>
+                <div><dt>Pairs</dt><dd id="mem-pairs">0/8</dd></div>
+                <div class="is-o"><dt>Best</dt><dd id="mem-best">–</dd></div>
+              </dl>
+              <p class="small muted">Flip two cards at a time and find every matching pair. Each card is one of the
+                tools &amp; technologies I work with.</p>
+              <ul class="mem-found" id="mem-found" aria-label="Skills found"></ul>
             </div>
           </div>
         </div>

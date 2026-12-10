@@ -397,4 +397,135 @@
   });
 
   newSudoku();
+
+  // ======================================================
+  // MEMORY MATCH (cards = skills from the portfolio)
+  // ======================================================
+  const SKILLS = [
+    ['fab fa-html5', 'HTML5'],
+    ['fab fa-css3-alt', 'CSS3'],
+    ['fab fa-js', 'JavaScript'],
+    ['fab fa-java', 'Java'],
+    ['fab fa-python', 'Python'],
+    ['fab fa-php', 'PHP'],
+    ['fab fa-laravel', 'Laravel'],
+    ['fab fa-bootstrap', 'Bootstrap'],
+    ['fab fa-figma', 'Figma'],
+    ['fab fa-git-alt', 'Git'],
+    ['fab fa-github', 'GitHub'],
+    ['fas fa-database', 'MySQL'],
+    ['fas fa-microchip', 'ESP8266'],
+    ['fas fa-brain', 'Deep Learning'],
+  ];
+
+  const memGrid = document.getElementById('mem-grid');
+  const memSize = document.getElementById('mem-size');
+  const memStatus = document.getElementById('mem-status');
+  const memTimerEl = document.getElementById('mem-timer');
+  const memFound = document.getElementById('mem-found');
+
+  let memCards = [], open = [], locked = false, moves = 0, pairsFound = 0, pairsTotal = 0;
+  let memSeconds = 0, memTimerId = null, memStarted = false;
+
+  const bestKey = () => `memory-best-${pairsTotal}`;
+
+  function memRenderStats() {
+    document.getElementById('mem-moves').textContent = moves;
+    document.getElementById('mem-pairs').textContent = `${pairsFound}/${pairsTotal}`;
+    const best = localStorage.getItem(bestKey());
+    document.getElementById('mem-best').textContent = best ? `${best}` : '–';
+  }
+
+  function memStartTimer() {
+    memStarted = true;
+    memTimerId = setInterval(() => {
+      if (document.hidden || document.getElementById('panel-memory').hidden) return;
+      memSeconds++;
+      memTimerEl.textContent = formatTime(memSeconds);
+    }, 1000);
+  }
+
+  function newMemory() {
+    clearInterval(memTimerId);
+    memSeconds = 0;
+    memStarted = false;
+    memTimerEl.textContent = '00:00';
+    moves = 0;
+    pairsFound = 0;
+    pairsTotal = Number(memSize.value);
+    open = [];
+    locked = false;
+    memFound.innerHTML = '';
+    memGrid.dataset.size = pairsTotal;
+    memGrid.classList.remove('is-solved');
+
+    const picks = shuffled(SKILLS).slice(0, pairsTotal);
+    const deck = shuffled([...picks, ...picks]);
+    memGrid.innerHTML = '';
+    memCards = deck.map(([icon, name], i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mem-card';
+      b.dataset.name = name;
+      b.setAttribute('aria-label', `Card ${i + 1}, face down`);
+      b.innerHTML =
+        '<span class="mem-inner">' +
+        '<span class="mem-face mem-front" aria-hidden="true"><i class="fas fa-code"></i></span>' +
+        `<span class="mem-face mem-back" aria-hidden="true"><i class="${icon}"></i><small>${name}</small></span>` +
+        '</span>';
+      b.addEventListener('click', () => flip(b, i));
+      memGrid.appendChild(b);
+      return b;
+    });
+    memStatus.textContent = 'Find all the pairs!';
+    memRenderStats();
+  }
+
+  function flip(card, i) {
+    if (locked || card.classList.contains('is-flipped') || card.classList.contains('is-matched')) return;
+    if (!memStarted) memStartTimer();
+    card.classList.add('is-flipped');
+    card.setAttribute('aria-label', `Card ${i + 1}, ${card.dataset.name}`);
+    open.push(card);
+    if (open.length < 2) return;
+
+    moves++;
+    const [a, b] = open;
+    open = [];
+    if (a.dataset.name === b.dataset.name) {
+      a.classList.add('is-matched');
+      b.classList.add('is-matched');
+      a.disabled = b.disabled = true;
+      pairsFound++;
+      const li = document.createElement('li');
+      li.innerHTML = a.querySelector('.mem-back').innerHTML;
+      memFound.appendChild(li);
+      memStatus.textContent = `Nice — ${a.dataset.name}! ✨`;
+      if (pairsFound === pairsTotal) memWin();
+    } else {
+      locked = true;
+      memStatus.textContent = 'Not a match, try again';
+      setTimeout(() => {
+        [a, b].forEach((c) => {
+          c.classList.remove('is-flipped');
+          c.setAttribute('aria-label', `Card ${memCards.indexOf(c) + 1}, face down`);
+        });
+        locked = false;
+      }, 850);
+    }
+    memRenderStats();
+  }
+
+  function memWin() {
+    clearInterval(memTimerId);
+    memGrid.classList.add('is-solved');
+    const best = Number(localStorage.getItem(bestKey())) || Infinity;
+    const record = moves < best;
+    if (record) localStorage.setItem(bestKey(), moves);
+    memStatus.textContent = `All pairs found in ${moves} moves · ${formatTime(memSeconds)}${record ? ' — new best! 🏆' : ' 🎉'}`;
+  }
+
+  document.getElementById('mem-new').addEventListener('click', newMemory);
+  memSize.addEventListener('change', newMemory);
+  newMemory();
 })();

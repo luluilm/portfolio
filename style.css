@@ -1050,3 +1050,388 @@ h4 {
   border: 4px solid var(--surface-solid);
   box-shadow: 0 0 0 2px var(--primary), var(--shadow);
 }
+
+/* ==========================================================
+   Playground (Tic-Tac-Toe & Sudoku)
+   ========================================================== */
+.section-intro {
+  margin: -1.25rem 0 1.75rem;
+  max-width: 60ch;
+}
+
+.game-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.game-tab {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.5rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.game-tab:hover {
+  color: var(--primary);
+}
+
+.game-tab.is-active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+}
+
+.dark .game-tab.is-active {
+  color: #0b1120;
+}
+
+.game-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.game-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.game-toolbar .btn-sm:last-child {
+  margin-left: auto;
+}
+
+.select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.select-wrap select,
+.btn-sm {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.btn-sm:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.game-status {
+  margin: 0 0 1rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  min-height: 1.7em;
+}
+
+/* --- tic-tac-toe --- */
+.ttt-wrap,
+.sdk-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.ttt-board.is-thinking {
+  cursor: progress;
+}
+
+.ttt-cell {
+  min-width: 0;
+  min-height: 0;
+  font: inherit;
+  font-size: clamp(2rem, 9vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-solid);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, border-color 0.2s;
+}
+
+.ttt-cell:not(:disabled):hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+}
+
+.ttt-cell.is-x {
+  color: var(--primary);
+  animation: pop 0.25s ease;
+}
+
+.ttt-cell.is-o {
+  color: var(--accent);
+  animation: pop 0.25s ease;
+}
+
+.ttt-cell.is-win {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  border-color: transparent;
+  color: #fff;
+}
+
+.dark .ttt-cell.is-win {
+  color: #0b1120;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  max-width: 360px;
+}
+
+.scoreboard div {
+  text-align: center;
+  padding: 0.7rem 0.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+}
+
+.scoreboard dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.scoreboard dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.scoreboard .is-x dd { color: var(--primary); }
+.scoreboard .is-o dd { color: var(--accent); }
+
+/* --- sudoku --- */
+.sdk-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.sdk-wrap {
+  grid-template-columns: minmax(0, 450px) 1fr;
+}
+
+.sdk-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-solid);
+}
+
+.sdk-cell {
+  min-width: 0;
+  min-height: 0;
+  font: inherit;
+  font-size: clamp(0.95rem, 4vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.12s;
+}
+
+.sdk-cell:nth-child(9n) { border-right: 0; }
+.sdk-cell:nth-child(n + 73) { border-bottom: 0; }
+.sdk-cell.b-right { border-right: 2px solid var(--text); }
+.sdk-cell.b-bottom { border-bottom: 2px solid var(--text); }
+
+.sdk-cell:focus-visible {
+  outline: none;
+}
+
+.sdk-cell.is-given {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.sdk-cell.is-peer {
+  background: var(--primary-soft);
+}
+
+.sdk-cell.is-same {
+  background: rgba(139, 92, 246, 0.18);
+}
+
+.sdk-cell.is-selected {
+  background: var(--primary);
+  color: #fff;
+}
+
+.dark .sdk-cell.is-selected {
+  color: #0b1120;
+}
+
+.sdk-cell.is-conflict,
+.sdk-cell.is-wrong {
+  color: #ef4444;
+}
+
+.sdk-cell.is-wrong {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.sdk-grid.is-solved .sdk-cell {
+  animation: pop 0.4s ease;
+}
+
+.sdk-pad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  max-width: 300px;
+  margin-bottom: 1rem;
+}
+
+.sdk-pad button {
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.sdk-pad button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.sdk-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 760px) {
+  .ttt-wrap,
+  .sdk-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .ttt-board,
+  .sdk-grid {
+    max-width: 450px;
+  }
+
+  .ttt-board {
+    max-width: 330px;
+  }
+
+  .ttt-side,
+  .sdk-side {
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+  }
+
+  .scoreboard,
+  .sdk-pad {
+    margin-inline: auto;
+  }
+
+  .sdk-pad {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    max-width: none;
+    gap: 0.3rem;
+  }
+
+  .sdk-pad button {
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+
+  .sdk-actions {
+    justify-content: center;
+  }
+
+  .game-card {
+    padding: 1rem;
+  }
+
+  .game-toolbar .btn-sm:last-child {
+    margin-left: 0;
+  }
+}

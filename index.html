@@ -60,6 +60,7 @@
         <a href="#projects">Projects</a>
         <a href="#certifications">Certifications</a>
         <a href="#skills">Skills</a>
+        <a href="#playground">Play</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -469,6 +470,81 @@
       </div>
     </section>
 
+    <!-- ============ PLAYGROUND ============ -->
+    <section id="playground" class="section container reveal">
+      <h2 class="section-title"><span>06.</span> Playground</h2>
+      <p class="section-intro muted">Taking a break from reading? Play a quick round — both games are written from
+        scratch in vanilla JavaScript.</p>
+
+      <div class="game-tabs" role="tablist" aria-label="Choose a game">
+        <button class="game-tab is-active" id="tab-ttt" role="tab" aria-selected="true"
+          aria-controls="panel-ttt"><i class="fas fa-hashtag" aria-hidden="true"></i> Tic-Tac-Toe</button>
+        <button class="game-tab" id="tab-sudoku" role="tab" aria-selected="false" aria-controls="panel-sudoku"><i
+            class="fas fa-table-cells" aria-hidden="true"></i> Sudoku</button>
+      </div>
+
+      <!-- Tic-Tac-Toe -->
+      <div class="game-panel" id="panel-ttt" role="tabpanel" aria-labelledby="tab-ttt">
+        <div class="game-card">
+          <div class="game-toolbar">
+            <label class="select-wrap">Mode
+              <select id="ttt-mode">
+                <option value="hard">vs Computer · Unbeatable</option>
+                <option value="easy">vs Computer · Easy</option>
+                <option value="pvp">2 Players</option>
+              </select>
+            </label>
+            <button class="btn-sm" id="ttt-reset" type="button"><i class="fas fa-rotate-right"></i> New round</button>
+          </div>
+
+          <div class="ttt-wrap">
+            <div class="ttt-board" id="ttt-board" aria-label="Tic-tac-toe board"></div>
+            <div class="ttt-side">
+              <p class="game-status" id="ttt-status" aria-live="polite"></p>
+              <dl class="scoreboard">
+                <div class="is-x"><dt id="ttt-label-x">You (X)</dt><dd id="ttt-score-x">0</dd></div>
+                <div><dt>Draws</dt><dd id="ttt-score-draw">0</dd></div>
+                <div class="is-o"><dt id="ttt-label-o">CPU (O)</dt><dd id="ttt-score-o">0</dd></div>
+              </dl>
+              <p class="small muted">The unbeatable mode uses the <strong>minimax</strong> algorithm — the best you
+                can get is a draw.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sudoku -->
+      <div class="game-panel" id="panel-sudoku" role="tabpanel" aria-labelledby="tab-sudoku" hidden>
+        <div class="game-card">
+          <div class="game-toolbar">
+            <label class="select-wrap">Difficulty
+              <select id="sdk-difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+            <span class="sdk-timer"><i class="far fa-clock" aria-hidden="true"></i> <span id="sdk-timer">00:00</span></span>
+            <button class="btn-sm" id="sdk-new" type="button"><i class="fas fa-shuffle"></i> New puzzle</button>
+          </div>
+
+          <div class="sdk-wrap">
+            <div class="sdk-grid" id="sdk-grid" aria-label="Sudoku grid"></div>
+            <div class="sdk-side">
+              <p class="game-status" id="sdk-status" aria-live="polite"></p>
+              <div class="sdk-pad" id="sdk-pad" aria-label="Number pad"></div>
+              <div class="sdk-actions">
+                <button class="btn-sm" id="sdk-check" type="button"><i class="fas fa-check"></i> Check</button>
+                <button class="btn-sm" id="sdk-hint" type="button"><i class="fas fa-lightbulb"></i> Hint</button>
+              </div>
+              <p class="small muted">Click a cell, then a number (or use your keyboard: 1–9, arrows, Backspace).
+                Every puzzle is generated fresh with a unique solution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section container reveal">
       <div class="contact-card">
@@ -497,6 +573,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="games.js"></script>
 </body>
 
 </html>

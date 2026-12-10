@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 
   <!-- Apply saved / system theme before paint to avoid a flash -->
   <script>
@@ -116,6 +116,16 @@
           <li><i class="fas fa-location-dot"></i><span><strong>Bandung, West Java</strong><br />Open to internships
               &amp; entry-level roles</span></li>
         </ul>
+
+        <div class="music" id="music" data-spotify="https://open.spotify.com/playlist/4kI6oP8UrphTAZVdNFFqA6">
+          <button class="music-btn" id="music-btn" type="button" aria-expanded="false" aria-controls="music-embed">
+            <span class="music-icon"><i class="fab fa-spotify" aria-hidden="true"></i></span>
+            <span class="music-text"><strong>My playlist</strong><small>What I listen to while coding</small></span>
+            <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <i class="fas fa-chevron-down music-chevron" aria-hidden="true"></i>
+          </button>
+          <div class="music-embed" id="music-embed" hidden></div>
+        </div>
       </div>
     </section>
 
@@ -606,8 +616,8 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
-  <script src="games.js?v=3"></script>
+  <script src="script.js?v=4"></script>
+  <script src="games.js?v=4"></script>
 </body>
 
 </html>

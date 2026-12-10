@@ -100,5 +100,31 @@ if (typedEl && !reduceMotion) {
   setTimeout(tick, pause);
 }
 
+// ---------- Spotify playlist (iframe loads only after a click) ----------
+const music = document.getElementById('music');
+const musicBtn = document.getElementById('music-btn');
+const musicEmbed = document.getElementById('music-embed');
+const spotifyMatch = music && (music.dataset.spotify || '').match(/open\.spotify\.com\/(track|album|playlist|episode|show)\/([A-Za-z0-9]+)/);
+
+if (!spotifyMatch) {
+  if (music) music.hidden = true;
+} else {
+  musicBtn.addEventListener('click', () => {
+    const open = musicBtn.getAttribute('aria-expanded') !== 'true';
+    if (open && !musicEmbed.firstChild) {
+      const frame = document.createElement('iframe');
+      frame.src = `https://open.spotify.com/embed/${spotifyMatch[1]}/${spotifyMatch[2]}?utm_source=generator`;
+      frame.title = 'Spotify playlist';
+      frame.height = 352;
+      frame.loading = 'lazy';
+      frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+      musicEmbed.appendChild(frame);
+    }
+    musicBtn.setAttribute('aria-expanded', String(open));
+    music.classList.toggle('is-open', open);
+    musicEmbed.hidden = !open;
+  });
+}
+
 // ---------- Footer year ----------
 document.getElementById('year').textContent = new Date().getFullYear();

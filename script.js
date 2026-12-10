@@ -123,6 +123,7 @@ if (!spotifyMatch) {
     musicBtn.setAttribute('aria-expanded', String(open));
     music.classList.toggle('is-open', open);
     musicEmbed.hidden = !open;
+    music.querySelector('.music-label').textContent = open ? 'Close' : 'Open';
   });
 }
 

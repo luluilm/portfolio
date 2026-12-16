@@ -868,6 +868,20 @@ h4 {
   margin-top: 1.5rem;
 }
 
+.contact-cv {
+  margin-top: 0.75rem;
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 10px 24px -10px #25d366;
+}
+
+.dark .btn-whatsapp {
+  color: #0b1120;
+}
+
 /* footer */
 .site-footer {
   border-top: 1px solid var(--border);

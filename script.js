@@ -70,6 +70,33 @@ filters.forEach((btn) =>
   })
 );
 
+// ---------- Project "See more" ----------
+document.querySelectorAll('.project-grid .card-points').forEach((list, n) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'more-toggle';
+  list.id = list.id || `card-points-${n + 1}`;
+  btn.setAttribute('aria-controls', list.id);
+
+  const set = (open) => {
+    list.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.innerHTML = open ? 'See less <i class="fas fa-chevron-up"></i>' : 'See more <i class="fas fa-chevron-down"></i>';
+  };
+  btn.addEventListener('click', () => set(list.hidden));
+  list.after(btn);
+  list.closest('.card').classList.add('has-more');
+  set(false);
+});
+
+// ---------- Back to top (floating) ----------
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  const updateToTop = () => toTop.classList.toggle('is-shown', window.scrollY > 500);
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+}
+
 // ---------- Typing effect ----------
 const words = ['web', 'Internet of Things', 'AI research', 'digital content'];
 const typedEl = document.getElementById('typed');
